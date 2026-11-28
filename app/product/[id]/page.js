@@ -8,6 +8,8 @@ import { verifyAdminToken } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+const PLACEHOLDER_IMAGE = "/images/coming-soon-perfume.jpg";
+
 // Pre-render all products at build time
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -91,8 +93,9 @@ async function getProduct(id) {
           inspiredBy: row.inspired_by,
           rating: parseFloat(row.rating) || 4.9,
           reviewsCount: row.reviews_count || 30,
-          image: row.image,
-          secondaryImage: row.secondary_image,
+          // Never pass empty strings to <Image src>: fall back to secondary image, then placeholder
+          image: row.image || row.secondary_image || PLACEHOLDER_IMAGE,
+          secondaryImage: row.image && row.secondary_image ? row.secondary_image : null,
           description: row.description,
           pyramid: pyramid || {},
           variants: mappedVariants,
@@ -152,7 +155,7 @@ async function getRelatedProducts(product) {
           maxPrice: parseFloat(row.max_price) || 2000,
           saleBadge: row.sale_badge,
           inspiredBy: row.inspired_by,
-          image: row.image,
+          image: row.image || row.secondary_image || PLACEHOLDER_IMAGE,
           inStock: row.in_stock !== false,
           in_stock: row.in_stock !== false,
           variants: typeof row.variants === "string" ? JSON.parse(row.variants) : row.variants || [],

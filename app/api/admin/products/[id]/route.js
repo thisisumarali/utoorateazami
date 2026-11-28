@@ -154,6 +154,19 @@ export async function PUT(request, { params }) {
 
     let updatedProduct = null;
 
+    // Brand lives only on `products` (utoor_products has no brand column), so update it separately
+    if (body.brand !== undefined) {
+      const brandId = body.brand || null;
+      await query(
+        `UPDATE products
+         SET brand = $1,
+             brand_name = (SELECT name FROM brands WHERE id = $1),
+             updated_at = NOW()
+         WHERE id = $2;`,
+        [brandId, id]
+      );
+    }
+
     if (fields.length > 0) {
       fields.push("updated_at = NOW()");
       values.push(id);

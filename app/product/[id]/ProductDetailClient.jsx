@@ -191,7 +191,7 @@ export default function ProductDetailClient({ product: initialProduct, relatedPr
               </div>
 
               {/* Thumbnails switcher (if secondary image exists) */}
-              {product.secondaryImage && (
+              {product.image && product.secondaryImage && product.image !== product.secondaryImage && (
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <button
                     onClick={() => setActiveImage(product.image)}
@@ -523,7 +523,7 @@ export default function ProductDetailClient({ product: initialProduct, relatedPr
           </div>
 
           {/* Thumbnails switcher in lightbox */}
-          {product.secondaryImage && (
+          {product.image && product.secondaryImage && product.image !== product.secondaryImage && (
             <div
               className="relative z-30 flex items-center gap-3 mt-2"
               onClick={(e) => e.stopPropagation()}

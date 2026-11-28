@@ -16,6 +16,11 @@ export async function GET(request) {
   const tag = searchParams.get("tag");
   const category = searchParams.get("category");
   const categoriesParam = searchParams.get("categories");
+  const brandParam = searchParams.get("brand");
+  const requestedBrandIds =
+    brandParam && brandParam !== "all"
+      ? brandParam.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
+      : [];
 
   // Parse requested category IDs
   let requestedCategoryIds = [];
@@ -43,6 +48,10 @@ export async function GET(request) {
         const pTags = Array.isArray(p.tags) ? p.tags.map((t) => String(t).toLowerCase()) : [];
         return pCat === target || pTags.includes(target);
       });
+    }
+
+    if (requestedBrandIds.length > 0) {
+      prods = prods.filter((p) => requestedBrandIds.includes(String(p.brand || "").toLowerCase()));
     }
 
     return NextResponse.json(
@@ -86,12 +95,19 @@ export async function GET(request) {
       );
     }
 
+    if (requestedBrandIds.length > 0) {
+      params.push(requestedBrandIds);
+      whereClauses.push(`p.brand = ANY($${params.length}::varchar[])`);
+    }
+
     const whereSql = whereClauses.length > 0 ? "WHERE " + whereClauses.join(" AND ") : "";
 
     const sql = `
-      SELECT 
+      SELECT
         p.id,
         p.name,
+        p.brand,
+        p.brand_name,
         p.category,
         p.category_display,
         p.tags,

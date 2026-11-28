@@ -16,6 +16,7 @@ import {
   X,
   Eye,
   EyeOff,
+  Award,
 } from "lucide-react";
 import ImageUpload from "@/components/admin/ImageUpload";
 
@@ -25,7 +26,9 @@ export default function AdminProductsPage() {
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [stockFilter, setStockFilter] = useState("ALL");
   const [visibilityFilter, setVisibilityFilter] = useState("ALL");
+  const [brandFilter, setBrandFilter] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+  const [brands, setBrands] = useState([]);
 
   // Categories from PostgreSQL
   const [categories, setCategories] = useState([]);
@@ -39,6 +42,7 @@ export default function AdminProductsPage() {
     name: "",
     category: "",
     category_display: "",
+    brand: "",
     min_price: 500,
     max_price: 2000,
     sale_badge: "",
@@ -75,12 +79,23 @@ export default function AdminProductsPage() {
     }
   };
 
+  const fetchBrandData = async () => {
+    try {
+      const res = await fetch("/api/admin/brands");
+      const data = await res.json();
+      setBrands(data.brands || []);
+    } catch (e) {
+      console.error("Failed to fetch brands:", e);
+    }
+  };
+
   // 2. Fetch Products
   const fetchProducts = async () => {
     setLoading(true);
     try {
       const url = new URL("/api/admin/products", window.location.origin);
       if (categoryFilter !== "ALL") url.searchParams.set("category", categoryFilter);
+      if (brandFilter !== "ALL") url.searchParams.set("brand", brandFilter);
       if (stockFilter !== "ALL") url.searchParams.set("stock", stockFilter);
       if (visibilityFilter !== "ALL") url.searchParams.set("visibility", visibilityFilter);
       if (searchQuery.trim()) url.searchParams.set("search", searchQuery.trim());
@@ -97,11 +112,12 @@ export default function AdminProductsPage() {
 
   useEffect(() => {
     fetchCategoryData();
+    fetchBrandData();
   }, []);
 
   useEffect(() => {
     fetchProducts();
-  }, [categoryFilter, stockFilter, visibilityFilter]);
+  }, [categoryFilter, brandFilter, stockFilter, visibilityFilter]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -185,6 +201,7 @@ export default function AdminProductsPage() {
       name: p.name || "",
       category: selectedCat,
       category_display: p.category_display || p.categoryDisplay || (selectedCat ? getCategoryDisplayName(selectedCat) : ""),
+      brand: p.brand || "",
       min_price: p.min_price || p.minPrice || 500,
       max_price: p.max_price || p.maxPrice || 2000,
       sale_badge: p.sale_badge || p.saleBadge || "",
@@ -330,6 +347,7 @@ export default function AdminProductsPage() {
       name: formData.name,
       category: formData.category,
       category_display: categoryDisplay,
+      brand: formData.brand || null,
       min_price: minPrice,
       max_price: maxPrice,
       price_display: priceDisplay,
@@ -420,6 +438,14 @@ export default function AdminProductsPage() {
             <span>Categories ({categories.length})</span>
           </Link>
 
+          <Link
+            href="/admin/brands"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition shadow-2xs"
+          >
+            <Award className="w-3.5 h-3.5 text-slate-500" />
+            <span>Brands ({brands.length})</span>
+          </Link>
+
           <button
             onClick={handleOpenNew}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shadow-xs transition cursor-pointer"
@@ -444,6 +470,20 @@ export default function AdminProductsPage() {
                 {c.name}
               </option>
             ))}
+          </select>
+
+          <select
+            value={brandFilter}
+            onChange={(e) => setBrandFilter(e.target.value)}
+            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-slate-800"
+          >
+            <option value="ALL">All Brands</option>
+            {brands.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+            <option value="NONE">No Brand</option>
           </select>
 
           {/* Stock Filter Buttons */}
@@ -663,6 +703,12 @@ export default function AdminProductsPage() {
                         </span>
                       )}
 
+                      {p.brand_name && (
+                        <span className="inline-block text-[10px] px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">
+                          {p.brand_name}
+                        </span>
+                      )}
+
                       <span className="inline-block text-[10px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-semibold">
                         {p.category_display || getCategoryDisplayName(p.category)}
                       </span>
@@ -798,6 +844,36 @@ export default function AdminProductsPage() {
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Brand Selection */}
+              <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+                <label className="block font-semibold text-slate-700 mb-1 flex items-center justify-between">
+                  <span className="flex items-center gap-1">
+                    <Award className="w-3.5 h-3.5 text-slate-600" />
+                    Brand
+                  </span>
+                  <Link
+                    href="/admin/brands"
+                    target="_blank"
+                    className="text-[10px] text-blue-600 hover:underline flex items-center gap-0.5"
+                  >
+                    <span>Manage Brands</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </Link>
+                </label>
+                <select
+                  value={formData.brand}
+                  onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:border-slate-900"
+                >
+                  <option value="">-- No Brand --</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
                     </option>
                   ))}
                 </select>

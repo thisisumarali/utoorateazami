@@ -49,8 +49,10 @@ export default function ShopClient() {
   const initialCategory = searchParams.get("category") || "all";
   const initialStock = searchParams.get("stock") || "all";
   const initialQuery = searchParams.get("q") || "";
+  const initialBrand = searchParams.get("brand") || "all";
 
   const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [activeBrand, setActiveBrand] = useState(initialBrand);
   const [stockFilter, setStockFilter] = useState(initialStock);
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isSearchOpen, setIsSearchOpen] = useState(Boolean(initialQuery));
@@ -61,20 +63,27 @@ export default function ShopClient() {
   // Dynamic API state with instant static fallback
   const [dbProducts, setDbProducts] = useState(null);
   const [dbCategories, setDbCategories] = useState(null);
+  const [dbBrands, setDbBrands] = useState([]);
 
   // Fetch from PostgreSQL DB if available
   useEffect(() => {
     let isMounted = true;
     async function loadData() {
       try {
-        const [catRes, prodRes] = await Promise.all([
+        const [catRes, prodRes, brandRes] = await Promise.all([
           fetch("/api/categories", { cache: "no-store" }),
           fetch("/api/products", { cache: "no-store" }),
+          fetch("/api/brands", { cache: "no-store" }).catch(() => null),
         ]);
         const catData = await catRes.json();
         const prodData = await prodRes.json();
+        const brandData = brandRes ? await brandRes.json().catch(() => null) : null;
 
         if (isMounted) {
+          if (brandData?.dbConnected && Array.isArray(brandData.brands)) {
+            setDbBrands(brandData.brands);
+          }
+
           if (catData.categories && catData.categories.length > 0) {
             setDbCategories(catData.categories);
           } else if (catData.mainCategories && catData.mainCategories.length > 0) {
@@ -115,7 +124,20 @@ export default function ShopClient() {
     if (q !== null && q !== searchQuery) {
       setSearchQuery(q);
     }
+
+    const brand = searchParams.get("brand");
+    if (brand && brand !== activeBrand) {
+      setActiveBrand(brand);
+    } else if (!brand && activeBrand !== "all") {
+      setActiveBrand("all");
+    }
   }, [searchParams]);
+
+  // Brand options (dynamic from DB); only brands that actually have products are offered
+  const brandFilters = useMemo(
+    () => dbBrands.filter((b) => (b.product_count ?? 1) > 0),
+    [dbBrands]
+  );
 
   // Clean, focused category tabs
   const defaultCategoryFilters = [
@@ -166,6 +188,11 @@ export default function ShopClient() {
           if (!matchesCategory) return false;
         }
 
+        // Brand filter
+        if (activeBrand !== "all") {
+          if (String(p.brand || "").toLowerCase() !== activeBrand.toLowerCase()) return false;
+        }
+
         // Stock filter
         if (stockFilter === "in_stock" || stockFilter === "in") {
           if (!checkProductStock(p)) return false;
@@ -183,7 +210,8 @@ export default function ShopClient() {
           const inInspired = (p.inspired_by || p.inspiredBy || "")
             .toLowerCase()
             .includes(q);
-          if (!inName && !inCat && !inInspired) return false;
+          const inBrand = (p.brand_name || "").toLowerCase().includes(q);
+          if (!inName && !inCat && !inInspired && !inBrand) return false;
         }
 
         return true;
@@ -204,7 +232,7 @@ export default function ShopClient() {
         if (sortBy === "rating") return ratB - ratA;
         return 0; // default featured
       });
-  }, [allProducts, activeCategory, stockFilter, searchQuery, sortBy]);
+  }, [allProducts, activeCategory, activeBrand, stockFilter, searchQuery, sortBy]);
 
   const handleSelectCategory = (id) => {
     setActiveCategory(id);
@@ -230,8 +258,21 @@ export default function ShopClient() {
     router.replace(`/shop${query}`);
   };
 
+  const handleSelectBrand = (id) => {
+    setActiveBrand(id);
+    const params = new URLSearchParams(searchParams.toString());
+    if (id === "all") {
+      params.delete("brand");
+    } else {
+      params.set("brand", id);
+    }
+    const query = params.toString() ? `?${params.toString()}` : "";
+    router.replace(`/shop${query}`);
+  };
+
   const handleClearFilters = () => {
     setActiveCategory("all");
+    setActiveBrand("all");
     setStockFilter("all");
     setSearchQuery("");
     setIsSearchOpen(false);
@@ -355,6 +396,29 @@ export default function ShopClient() {
               </button>
             )}
 
+            {/* Brand Dropdown (dynamic from DB) */}
+            {brandFilters.length > 0 && (
+              <div className="flex items-center gap-1 shrink-0">
+                <select
+                  value={activeBrand}
+                  onChange={(e) => handleSelectBrand(e.target.value)}
+                  className={`bg-white border rounded-full py-1.5 px-3 text-xs font-semibold focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs ${
+                    activeBrand !== "all"
+                      ? "border-[#BC8242] text-[#BC8242]"
+                      : "border-stone-300 text-stone-800"
+                  }`}
+                  aria-label="Filter by brand"
+                >
+                  <option value="all">All Brands</option>
+                  {brandFilters.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             {/* Stock Availability Dropdown */}
             <div className="flex items-center gap-1 shrink-0">
               <select
@@ -392,7 +456,7 @@ export default function ShopClient() {
             Showing <strong className="text-stone-900">{filteredProducts.length}</strong> fragrances
           </span>
 
-          {(activeCategory !== "all" || stockFilter !== "all" || searchQuery !== "" || sortBy !== "featured") && (
+          {(activeCategory !== "all" || activeBrand !== "all" || stockFilter !== "all" || searchQuery !== "" || sortBy !== "featured") && (
             <button
               onClick={handleClearFilters}
               className="text-[#BC8242] hover:text-[#925c24] font-semibold text-xs transition-colors flex items-center gap-1 cursor-pointer"

@@ -19,6 +19,7 @@ import {
   Store,
   MessageSquare,
   Sparkles,
+  Award,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/storeData";
 
@@ -28,6 +29,7 @@ const NAV_ITEMS = [
   { label: "Products", href: "/admin/products", icon: Package },
   { label: "Home Showcase", href: "/admin/showcase", icon: Sparkles },
   { label: "Categories", href: "/admin/categories", icon: FolderTree },
+  { label: "Brands", href: "/admin/brands", icon: Award },
   { label: "Messages", href: "/admin/messages", icon: MessageSquare },
   { label: "Customers", href: "/admin/customers", icon: Users },
   { label: "Coupons", href: "/admin/coupons", icon: TicketPercent },

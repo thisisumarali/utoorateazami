@@ -53,6 +53,14 @@ export async function GET(request) {
     const stock = searchParams.get("stock");
     const visibility = searchParams.get("visibility");
     const search = searchParams.get("search");
+    const brand = searchParams.get("brand");
+
+    if (brand === "NONE") {
+      whereClauses.push(`(p.brand IS NULL OR p.brand = '')`);
+    } else if (brand && brand !== "ALL") {
+      params.push(brand);
+      whereClauses.push(`p.brand = $${params.length}`);
+    }
 
     if (category && category !== "ALL") {
       params.push(category);
@@ -84,7 +92,7 @@ export async function GET(request) {
 
     const sql = `
       SELECT 
-        p.id, p.name, p.category, p.category_display, p.tags, p.price_display,
+        p.id, p.name, p.brand, p.brand_name, p.category, p.category_display, p.tags, p.price_display,
         p.min_price, p.max_price, p.sale_badge, p.inspired_by, p.rating,
         p.reviews_count, p.image, p.secondary_image, p.description,
         p.pyramid, p.variants, p.in_stock, p.is_hidden, p.created_at, p.updated_at,
@@ -199,6 +207,17 @@ export async function POST(request) {
       in_stock !== undefined ? in_stock : true,
       is_hidden === true,
     ]);
+
+    // 1b. Assign brand (brand_name is kept in sync from the brands table)
+    if (body.brand) {
+      const brandRes = await query(
+        `UPDATE products SET brand = b.id, brand_name = b.name
+         FROM brands b WHERE b.id = $1 AND products.id = $2
+         RETURNING products.brand, products.brand_name;`,
+        [body.brand, id]
+      ).catch(() => null);
+      if (brandRes?.rows?.[0]) Object.assign(res.rows[0], brandRes.rows[0]);
+    }
 
     // 2. Insert into product_categories table
     if (Array.isArray(category_ids) && category_ids.length > 0) {

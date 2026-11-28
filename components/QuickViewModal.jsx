@@ -160,7 +160,7 @@ export default function QuickViewModal({ product, isOpen, onClose, onAddToCart }
               </div>
 
               {/* Thumbnail switcher if secondary image exists */}
-              {product.secondaryImage && (
+              {product.image && product.secondaryImage && product.image !== product.secondaryImage && (
                 <div className="flex gap-2 mt-2 sm:mt-4">
                   <button
                     onClick={() => setActiveImage(product.image)}
@@ -456,7 +456,7 @@ export default function QuickViewModal({ product, isOpen, onClose, onAddToCart }
           </div>
 
           {/* Thumbnails switcher in lightbox */}
-          {product.secondaryImage && (
+          {product.image && product.secondaryImage && product.image !== product.secondaryImage && (
             <div
               className="relative z-30 flex items-center gap-3 mt-2"
               onClick={(e) => e.stopPropagation()}

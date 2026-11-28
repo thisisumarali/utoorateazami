@@ -90,6 +90,37 @@ export const CATEGORIES = [
   },
 ];
 
+// Default fragrance houses. Seeded into the `brands` table when it is empty,
+// and used as the storefront fallback when the database is unreachable.
+export const DEFAULT_BRANDS = [
+  {
+    id: "utoorateazami",
+    name: "Utoor e Azami",
+    title: "Artisanal Pure Attars & Connoisseur Blends",
+    image: "/logo.png",
+    description:
+      "Our signature house fragrances, handcrafted artisanal perfume oils, and exclusive private reserve attars.",
+    sort_order: 1,
+  },
+  {
+    id: "ahmed-al-maghribi",
+    name: "Ahmed Al Maghribi",
+    title: "Authentic Dubai & GCC Luxury Fragrance House",
+    image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1792251470/utoorateazami/products/bin-shaikh-flacon.jpg",
+    description:
+      "Prestigious oriental and French-Arabian perfumery crafted in the UAE, renowned for Bin Shaikh, Bidun Esam, and Oud & Roses.",
+    sort_order: 2,
+  },
+  {
+    id: "latafa",
+    name: "Lattafa",
+    title: "Renowned Middle Eastern Perfumery Creations",
+    image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1791214144/utoorateazami/scfdne5tygsvvsftg6gd.jpg",
+    description: "World-famous Arabian perfumes embodying opulent Dubai luxury, celebrated for Ameer Al Oudh.",
+    sort_order: 3,
+  },
+];
+
 export const PRODUCTS = [
   {
     id: "silver-oud",

@@ -352,10 +352,10 @@ export default function ShopClient() {
           </div>
 
           {/* Action Controls: Search Icon Button / Input + Dropdowns */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 self-end lg:self-auto">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto sm:flex-nowrap sm:self-end lg:self-auto">
             {/* Clickable Search Icon Button or Expanded Search Input */}
             {isSearchOpen || searchQuery ? (
-              <div className="relative flex items-center">
+              <div className="relative flex items-center w-full sm:w-auto">
                 <Search
                   size={14}
                   className="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
@@ -366,7 +366,7 @@ export default function ShopClient() {
                   placeholder="Search perfumes..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-44 sm:w-56 pl-8 pr-7 py-1.5 bg-white border border-stone-300 rounded-full text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#BC8242] shadow-2xs transition-all"
+                  className="w-full sm:w-56 pl-8 pr-7 py-1.5 bg-white border border-stone-300 rounded-full text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#BC8242] shadow-2xs transition-all"
                 />
                 <button
                   type="button"
@@ -398,11 +398,11 @@ export default function ShopClient() {
 
             {/* Brand Dropdown (dynamic from DB) */}
             {brandFilters.length > 0 && (
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center gap-1 flex-1 min-w-0 sm:flex-none sm:shrink-0">
                 <select
                   value={activeBrand}
                   onChange={(e) => handleSelectBrand(e.target.value)}
-                  className={`bg-white border rounded-full py-1.5 px-3 text-xs font-semibold focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs ${
+                  className={`w-full sm:w-auto bg-white border rounded-full py-1.5 px-3 text-xs font-semibold focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs ${
                     activeBrand !== "all"
                       ? "border-[#BC8242] text-[#BC8242]"
                       : "border-stone-300 text-stone-800"
@@ -420,11 +420,11 @@ export default function ShopClient() {
             )}
 
             {/* Stock Availability Dropdown */}
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1 flex-1 min-w-0 sm:flex-none sm:shrink-0">
               <select
                 value={stockFilter}
                 onChange={(e) => handleSelectStock(e.target.value)}
-                className="bg-white border border-stone-300 rounded-full py-1.5 px-3 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs"
+                className="w-full sm:w-auto bg-white border border-stone-300 rounded-full py-1.5 px-3 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs"
                 aria-label="Filter by availability"
               >
                 <option value="all">All</option>
@@ -434,11 +434,11 @@ export default function ShopClient() {
             </div>
 
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1 flex-1 min-w-0 sm:flex-none sm:shrink-0">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-white border border-stone-300 rounded-full py-1.5 px-3 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs"
+                className="w-full sm:w-auto bg-white border border-stone-300 rounded-full py-1.5 px-3 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#BC8242] cursor-pointer shadow-2xs"
                 aria-label="Sort products"
               >
                 <option value="featured">Featured</option>

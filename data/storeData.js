@@ -116,8 +116,16 @@ export const DEFAULT_BRANDS = [
     name: "Lattafa",
     title: "Renowned Middle Eastern Perfumery Creations",
     image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1791214144/utoorateazami/scfdne5tygsvvsftg6gd.jpg",
-    description: "World-famous Arabian perfumes embodying opulent Dubai luxury, celebrated for Ameer Al Oudh.",
+    description: "World-famous Arabian perfumes embodying opulent Dubai luxury.",
     sort_order: 3,
+  },
+  {
+    id: "afnan",
+    name: "Afnan",
+    title: "Contemporary Arabian Perfumery from the UAE",
+    image: "/images/coming-soon-perfume.jpg",
+    description: "Modern French-Arabian fragrances from the house of Afnan Perfumes, Dubai.",
+    sort_order: 4,
   },
 ];
 

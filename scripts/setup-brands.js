@@ -53,8 +53,16 @@ const BRANDS = [
     name: "Lattafa",
     title: "Renowned Middle Eastern Perfumery Creations",
     image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1791214144/utoorateazami/scfdne5tygsvvsftg6gd.jpg",
-    description: "World-famous Arabian perfumes embodying opulent Dubai luxury, celebrated for Ameer Al Oudh.",
+    description: "World-famous Arabian perfumes embodying opulent Dubai luxury.",
     sort_order: 3,
+  },
+  {
+    id: "afnan",
+    name: "Afnan",
+    title: "Contemporary Arabian Perfumery from the UAE",
+    image: "/images/coming-soon-perfume.jpg",
+    description: "Modern French-Arabian fragrances from the house of Afnan Perfumes, Dubai.",
+    sort_order: 4,
   },
 ];
 
@@ -69,10 +77,12 @@ const UTOOR_PRODUCTS = [
   // 3ml / 6ml / 12ml attar range
   "sauvage", "dunhill-desire", "jood-al-layl", "mizyaan", "mukhallat-ul-oud", "musk-al-misri",
   "oud-ispahan", "qibla-tul-wafa", "ruh-e-khus", "shamama-amber-3ml", "silk-musk-super",
-  "so-oudh", "wisaal-oud",
+  "so-oudh", "wisaal-oud", "ameer-al-oud-3ml",
 ];
 
-const LATAFA_PRODUCTS = ["ameer-al-oud-3ml", "oud-afghano"];
+const AAM_PRODUCTS = ["oud-afghano"];
+const LATAFA_PRODUCTS = [];
+const AFNAN_PRODUCTS = [];
 
 const DEFAULT_BRAND = "ahmed-al-maghribi";
 
@@ -119,6 +129,8 @@ async function run() {
 
   const u = await assign("utoorateazami", UTOOR_PRODUCTS);
   const l = await assign("latafa", LATAFA_PRODUCTS);
+  await assign("ahmed-al-maghribi", AAM_PRODUCTS);
+  await assign("afnan", AFNAN_PRODUCTS);
   const d = await client.query(
     `UPDATE products SET brand = $1, updated_at = NOW()
      WHERE brand IS NULL OR brand = '' OR brand NOT IN (SELECT id FROM brands);`,

@@ -13,28 +13,26 @@ export const SITE_CONFIG = {
   logoUrl: "/logo.png",
 };
 
+// Home page banners. Text and logo are part of each image, so the slider shows them uncropped.
+// All banners are 2000x848; keep new ones at the same size.
 export const HERO_SLIDES = [
   {
     id: 1,
-    image: "/hero/hero_slide_1.jpg",
-    badge: "ARTISANAL ATTAR HOUSE",
-    title: "Timeless Collections For Essence Enthusiasts",
-    subtitle: "Pure non-alcoholic concentrated perfume oils meticulously crafted with rare oud, delicate petals, and royal ambergris.",
-    primaryCta: "Shop Azamis Special",
-    primaryTarget: "#azamis-special",
-    secondaryCta: "Explore All Attars",
-    secondaryTarget: "/shop",
+    image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1796020881/utoorateazami/banners/hero-banner-1.jpg",
+    alt: "Hersh Lahab by Alezz Oud at Utoorat-e-Azami",
+    href: "/product/hersh-lahab",
   },
   {
     id: 2,
-    image: "/hero/hero_slide_2.jpg",
-    badge: "ROYAL LUXURY HERITAGE",
-    title: "The Pinnacle Of Oriental Fragrance",
-    subtitle: "Immerse yourself in authentic Arabic perfumery tradition. Extraordinary projection, lingering sillage, and all-day longevity.",
-    primaryCta: "Browse Complete Shop",
-    primaryTarget: "/shop",
-    secondaryCta: "View Gift Sets",
-    secondaryTarget: "#gift-sets",
+    image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1796020882/utoorateazami/banners/hero-banner-2.jpg",
+    alt: "Purpose now available at Utoorat-e-Azami",
+    href: "/product/purpose-50",
+  },
+  {
+    id: 3,
+    image: "https://res.cloudinary.com/oelbtnhb/image/upload/v1796020883/utoorateazami/banners/hero-banner-3.jpg",
+    alt: "Afnan Supremacy Collector's Edition, 9 PM Rebel and 9 PM Night Out",
+    href: "/shop?brand=afnan",
   },
 ];
 

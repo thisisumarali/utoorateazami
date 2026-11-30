@@ -3,7 +3,6 @@
 import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import HeroSlider from "@/components/HeroSlider";
 import SectionHeader from "@/components/SectionHeader";
@@ -38,7 +37,6 @@ function checkProductStock(product) {
 }
 
 export default function Home() {
-  const router = useRouter();
   const { addToCart } = useCart();
   const [activeCategory, setActiveCategory] = useState("all");
   const [stockFilter, setStockFilter] = useState("all");
@@ -201,17 +199,6 @@ export default function Home() {
       });
   }, [allProducts, activeCategory, stockFilter]);
 
-  const scrollToTarget = (targetId) => {
-    if (targetId.startsWith("#")) {
-      const el = document.querySelector(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    } else if (targetId.startsWith("/")) {
-      router.push(targetId);
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-white text-stone-900 font-sans selection:bg-amber-100 selection:text-amber-900">
       {/* Main Navbar */}
@@ -225,8 +212,8 @@ export default function Home() {
       />
 
       <main className="flex-1">
-        {/* 1. Hero Slider with background images sliding */}
-        <HeroSlider onExploreClick={scrollToTarget} />
+        {/* 1. Hero banners (full images, each links to its products) */}
+        <HeroSlider />
 
         {/* 2. DYNAMIC SPOTLIGHT / SHOWCASE SECTION (Configurable from Admin Panel) */}
         <section id="azamis-special" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-12">

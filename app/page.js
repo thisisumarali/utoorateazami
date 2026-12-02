@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import HeroSlider from "@/components/HeroSlider";
+import BrandStrip from "@/components/BrandStrip";
 import SectionHeader from "@/components/SectionHeader";
 import ProductCard from "@/components/ProductCard";
 import CategoryShowcase from "@/components/CategoryShowcase";
@@ -214,6 +215,9 @@ export default function Home() {
       <main className="flex-1">
         {/* 1. Hero banners (full images, each links to its products) */}
         <HeroSlider />
+
+        {/* Brand logos, each links to the shop filtered by that brand */}
+        <BrandStrip />
 
         {/* 2. DYNAMIC SPOTLIGHT / SHOWCASE SECTION (Configurable from Admin Panel) */}
         <section id="azamis-special" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-12">

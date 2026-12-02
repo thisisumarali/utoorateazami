@@ -6,7 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
-import { PRODUCTS } from "@/data/storeData";
+import { PRODUCTS, SITE_CONFIG } from "@/data/storeData";
 import { useCart } from "@/context/CartContext";
 import {
   Search,
@@ -317,7 +317,7 @@ export default function ShopClient() {
               <Clock size={14} className="text-[#BC8242]" /> 24h Longevity
             </span>
             <span className="flex items-center gap-1.5">
-              <Truck size={14} className="text-[#BC8242]" /> Free Shipping Over Rs. 3,000
+              <Truck size={14} className="text-[#BC8242]" /> Free Shipping Over Rs. {SITE_CONFIG.freeShippingThreshold.toLocaleString()}
             </span>
             <span className="flex items-center gap-1.5">
               <Banknote size={14} className="text-[#BC8242]" /> Cash On Delivery

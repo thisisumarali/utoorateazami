@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   currency: "Rs",
   currencyFull: "PKR",
   standardDeliveryFee: 350,
-  freeShippingThreshold: 3000,
-  announcement: "✨ Free Nationwide Delivery on Orders Above Rs. 3,000 | 100% Pure Alcohol-Free Attars",
+  freeShippingThreshold: 5000,
+  announcement: "✨ Free Nationwide Delivery on Orders Above Rs. 5,000 | 100% Pure Alcohol-Free Attars",
   logoUrl: "/logo.png",
 };
 
@@ -512,7 +512,7 @@ export const TRUST_FEATURES = [
   {
     icon: "Truck",
     title: "Nationwide Delivery",
-    description: "Free fast shipping across Pakistan on orders above Rs. 3,000",
+    description: "Free fast shipping across Pakistan on orders above Rs. 5,000",
   },
   {
     icon: "Sparkles",
